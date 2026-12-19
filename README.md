@@ -19,9 +19,11 @@ Je conçois et développe des applications backend structurées, avec une attent
 ## 📈 Activité publique récente
 
 <!-- AUTO:ACTIVITY:START -->
-| Dernière activité publique | Activité publique sur 30 jours | Langages des dépôts publics |
+| Dernière activité publique | Dépôts publics actifs (30 jours) | Langages principaux des dépôts publics |
 |:---:|:---:|:---:|
-| **19 décembre 2026** | **50 événements** sur 3 dépôts | JavaScript, TypeScript |
+| **19 décembre 2026** | **3 dépôts actifs** sur 5 publics | JavaScript, TypeScript |
+
+<sub>7 jours avec activité publique sur les 30 derniers jours.</sub>
 <!-- AUTO:ACTIVITY:END -->
 
 ---

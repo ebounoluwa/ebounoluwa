@@ -100,6 +100,22 @@ function formatFrenchDate(isoDate) {
   }
 }
 
+function dateKeyInTimezone(isoDate) {
+  const date = new Date(isoDate);
+  if (Number.isNaN(date.getTime())) return null;
+
+  try {
+    return new Intl.DateTimeFormat('en-CA', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      timeZone: 'Africa/Porto-Novo',
+    }).format(date);
+  } catch {
+    return date.toISOString().slice(0, 10);
+  }
+}
+
 function pluralize(count, singular, plural) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
@@ -108,15 +124,21 @@ function escapeTableCell(value) {
   return String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
 }
 
-function buildBlock({ lastActivity, eventCount, activeRepoCount, languages, windowDays }) {
+function buildBlock({
+  lastActivity,
+  activeRepoCount,
+  totalPublicRepoCount,
+  activeDayCount,
+  languages,
+  windowDays,
+}) {
   const lastActivityValue = lastActivity
     ? `**${formatFrenchDate(lastActivity)}**`
     : 'Aucune activité publique';
 
-  const activityValue = eventCount > 0
-    ? `**${pluralize(eventCount, 'événement', 'événements')}** sur ` +
-      pluralize(activeRepoCount, 'dépôt', 'dépôts')
-    : 'Aucune activité enregistrée';
+  const activityValue =
+    `**${pluralize(activeRepoCount, 'dépôt actif', 'dépôts actifs')}** sur ` +
+    pluralize(totalPublicRepoCount, 'public', 'publics');
 
   const languagesValue = languages.length > 0
     ? languages.map(escapeTableCell).join(', ')
@@ -124,11 +146,20 @@ function buildBlock({ lastActivity, eventCount, activeRepoCount, languages, wind
 
   const periodLabel = pluralize(windowDays, 'jour', 'jours');
 
-  return [
-    `| Dernière activité publique | Activité publique sur ${periodLabel} | Langages des dépôts publics |`,
+  const activeDaysValue = activeDayCount > 0
+    ? `${pluralize(activeDayCount, 'jour avec activité publique', 'jours avec activité publique')}`
+    : 'Aucune activité publique enregistrée';
+
+  const periodSuffix = windowDays === 1 ? 'dernier jour' : `${windowDays} derniers jours`;
+  const activeDaysNote = `<sub>${activeDaysValue} sur les ${periodSuffix}.</sub>`;
+
+  const table = [
+    `| Dernière activité publique | Dépôts publics actifs (${periodLabel}) | Langages principaux des dépôts publics |`,
     '|:---:|:---:|:---:|',
     `| ${lastActivityValue} | ${activityValue} | ${languagesValue} |`,
   ].join('\n');
+
+  return `${table}\n\n${activeDaysNote}`;
 }
 
 async function main() {
@@ -193,6 +224,12 @@ async function main() {
     relevantEvents.map((event) => String(event.repo.name).toLowerCase()),
   );
 
+  const activeDayKeys = new Set(
+    relevantEvents
+      .map((event) => dateKeyInTimezone(event.created_at))
+      .filter(Boolean),
+  );
+
   const eventDates = relevantEvents
     .map((event) => event.created_at)
     .filter((value) => Number.isFinite(Date.parse(value)));
@@ -219,8 +256,9 @@ async function main() {
 
   const block = buildBlock({
     lastActivity,
-    eventCount: relevantEvents.length,
     activeRepoCount: activeRepoKeys.size,
+    totalPublicRepoCount: currentPublicRepos.length,
+    activeDayCount: activeDayKeys.size,
     languages,
     windowDays,
   });
