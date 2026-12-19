@@ -104,34 +104,31 @@ function pluralize(count, singular, plural) {
   return `${count} ${count === 1 ? singular : plural}`;
 }
 
+function escapeTableCell(value) {
+  return String(value).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ').trim();
+}
+
 function buildBlock({ lastActivity, eventCount, activeRepoCount, languages, windowDays }) {
-  const entries = ['<strong>📈 Activité publique récente</strong>'];
+  const lastActivityValue = lastActivity
+    ? `**${formatFrenchDate(lastActivity)}**`
+    : 'Aucune activité publique';
 
-  if (lastActivity) {
-    entries.push(`<strong>Dernière activité publique :</strong> ${formatFrenchDate(lastActivity)}`);
-  }
+  const activityValue = eventCount > 0
+    ? `**${pluralize(eventCount, 'événement', 'événements')}** sur ` +
+      pluralize(activeRepoCount, 'dépôt', 'dépôts')
+    : 'Aucune activité enregistrée';
 
-  if (eventCount > 0) {
-    entries.push(
-      `<strong>Activité publique sur ${pluralize(windowDays, 'jour', 'jours')} :</strong> ` +
-      `${pluralize(eventCount, 'événement', 'événements')} sur ` +
-      `${pluralize(activeRepoCount, 'dépôt', 'dépôts')}`,
-    );
-  } else {
-    entries.push(
-      `<strong>Activité publique sur ${pluralize(windowDays, 'jour', 'jours')} :</strong> ` +
-      'aucune activité enregistrée',
-    );
-  }
+  const languagesValue = languages.length > 0
+    ? languages.map(escapeTableCell).join(', ')
+    : '—';
 
-  if (languages.length > 0) {
-    entries.push(
-      `<strong>Langages présents sur les dépôts publics :</strong> ${languages.join(', ')}`,
-    );
-  }
+  const periodLabel = pluralize(windowDays, 'jour', 'jours');
 
-  const body = entries.map((entry) => `  ${entry}`).join('<br />\n');
-  return `<p align="center">\n${body}\n</p>`;
+  return [
+    `| Dernière activité publique | Activité publique sur ${periodLabel} | Langages des dépôts publics |`,
+    '|:---:|:---:|:---:|',
+    `| ${lastActivityValue} | ${activityValue} | ${languagesValue} |`,
+  ].join('\n');
 }
 
 async function main() {
