@@ -14,6 +14,15 @@ Je conçois et développe des applications backend structurées, avec une attent
 
 </div>
 
+<!-- AUTO:ACTIVITY:START -->
+<p align="center">
+  <strong>📈 Activité publique récente</strong><br />
+  <strong>Dernière activité publique :</strong> 19 décembre 2026<br />
+  <strong>Activité publique sur 30 jours :</strong> 48 événements sur 3 dépôts<br />
+  <strong>Langages présents sur les dépôts publics :</strong> JavaScript, TypeScript
+</p>
+<!-- AUTO:ACTIVITY:END -->
+
 ---
 
 ## 🧭 Ce que je fais
