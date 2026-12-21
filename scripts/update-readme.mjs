@@ -181,20 +181,54 @@ async function main() {
     fetchPublicPages(`/users/${encodeURIComponent(username)}/events/public`),
   ]);
 
-  const currentPublicRepos = repos.filter((repo) => {
-    if (!repo || repo.private !== false || repo.fork === true || !repo.full_name) return false;
+  const usernameKey = username.toLowerCase();
+  const publicReposByKey = new Map();
 
-    const owner = String(repo.owner?.login || '').toLowerCase();
-    if (owner !== username.toLowerCase()) return false;
-
-    const fullName = String(repo.full_name).toLowerCase();
+  const addPublicRepo = (repo) => {
+    if (!repo || repo.private !== false || repo.fork === true || !repo.full_name) return;
+    const fullName = String(repo.full_name);
     const shortName = String(repo.name || '').toLowerCase();
-    return !excludedRepos.has(fullName) && !excludedRepos.has(shortName);
-  });
+    const fullKey = fullName.toLowerCase();
+    if (excludedRepos.has(fullKey) || excludedRepos.has(shortName)) return;
+    if (!publicReposByKey.has(fullKey)) publicReposByKey.set(fullKey, repo);
+  };
 
-  const publicRepoKeys = new Set(
-    currentPublicRepos.map((repo) => String(repo.full_name).toLowerCase()),
-  );
+  for (const repo of repos) {
+    const owner = String(repo?.owner?.login || '').toLowerCase();
+    if (owner !== usernameKey) continue;
+    addPublicRepo(repo);
+  }
+
+  // Include public organization repositories the user contributed to, since
+  // they do not appear in /users/{username}/repos?type=owner.
+  const externalRepoKeys = new Set();
+  for (const event of events) {
+    if (!event || !ACTIVITY_TYPES.has(event.type)) continue;
+    if (event.type === 'CreateEvent') {
+      const refType = event.payload?.ref_type;
+      if (refType !== 'repository' && refType !== 'tag') continue;
+    }
+    const fullName = String(event.repo?.name || '');
+    const key = fullName.toLowerCase();
+    if (!key || publicReposByKey.has(key) || excludedRepos.has(key)) continue;
+    externalRepoKeys.add(fullName);
+  }
+
+  for (const fullName of externalRepoKeys) {
+    let repo;
+    try {
+      repo = await githubGetJson(`${API_BASE}/repos/${fullName}`);
+    } catch (error) {
+      if (error instanceof Error && error.message.startsWith('GitHub API error 404')) continue;
+      throw error;
+    }
+    if (String(repo?.owner?.login || '').toLowerCase() === usernameKey) continue;
+    addPublicRepo(repo);
+  }
+
+  const currentPublicRepos = [...publicReposByKey.values()];
+
+  const publicRepoKeys = new Set(publicReposByKey.keys());
 
   const now = Date.now();
   const cutoff = now - windowDays * 24 * 60 * 60 * 1_000;
@@ -235,6 +269,7 @@ async function main() {
     .filter((value) => Number.isFinite(Date.parse(value)));
 
   const repoDates = currentPublicRepos
+    .filter((repo) => String(repo.owner?.login || '').toLowerCase() === usernameKey)
     .map((repo) => repo.pushed_at)
     .filter((value) => value && Number.isFinite(Date.parse(value)));
 
