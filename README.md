@@ -23,7 +23,7 @@ Je conçois et développe des applications backend structurées, avec une attent
 |:---:|:---:|:---:|
 | **20 décembre 2026** | **3 dépôts actifs** sur 5 publics | JavaScript, TypeScript |
 
-<sub>8 jours avec activité publique sur les 30 derniers jours.</sub>
+<sub>9 jours avec activité publique sur les 30 derniers jours.</sub>
 <!-- AUTO:ACTIVITY:END -->
 
 ---
