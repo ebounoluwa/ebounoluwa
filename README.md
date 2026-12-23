@@ -1,58 +1,53 @@
- <div align="center">
 
-# 👋 Bonjour, je suis Aristide GBOHAÏDA
+<div align="center">
 
-### Node.js Backend Developer · Conception d'APIs & Architecture Backend
+# Aristide GBOHAÏDA
 
-Je conçois et développe des applications backend structurées, avec une attention particulière portée à la logique métier, à la sécurité et à la maintenabilité.
+### Développeur Backend Node.js
+
+**Conception d'API REST · Architecture Backend · Gestion des données**
+
+Je conçois et développe des applications backend en mettant l'accent sur la qualité du code, la structuration des projets, la logique métier et la sécurité.
 
 <p>
-  <a href="https://www.linkedin.com/in/aristide-gbohaida"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="https://github.com/aristide-ghd"><img src="https://img.shields.io/badge/GitHub-24292F?style=flat-square&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="mailto:aristidegbohaida@gmail.com"><img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/aristide-gbohaida">
+    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="https://github.com/ebounoluwa">
+    <img src="https://img.shields.io/badge/GitHub-24292F?style=flat-square&logo=github&logoColor=white" alt="GitHub" />
+  </a>
+  <a href="mailto:aristidegbohaida@gmail.com">
+    <img src="https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white" alt="Email" />
+  </a>
 </p>
 
 </div>
 
 ---
 
-## 📈 Activité publique récente
+## À propos
 
-<!-- AUTO:ACTIVITY:START -->
-| Dernière activité publique | Dépôts publics actifs (30 jours) | Langages principaux des dépôts publics |
-|:---:|:---:|:---:|
-| **21 décembre 2026** | **2 dépôts actifs** sur 4 publics | JavaScript, TypeScript |
+Je suis développeur backend orienté JavaScript, avec une spécialisation dans l'écosystème Node.js.
 
-<sub>5 jours avec activité publique sur les 30 derniers jours.</sub>
-<!-- AUTO:ACTIVITY:END -->
+Je travaille principalement sur la conception et le développement d'API REST, la structuration des applications serveur et la gestion des données.
 
----
+Au-delà de l'implémentation des fonctionnalités, je m'intéresse particulièrement à la manière dont un backend est conçu : responsabilités des composants, organisation de la logique métier, gestion des accès aux données et intégration des services externes.
 
-## 🧭 Ce que je fais
+Mon objectif est de construire des applications **compréhensibles, maintenables et adaptées aux besoins auxquels elles répondent.**
 
-```text
-ANALYSE  →  ARCHITECTURE  →  DÉVELOPPEMENT  →  VALIDATION  →  MAINTENABILITÉ
-```
+## Domaines de travail
 
-Je transforme les besoins fonctionnels en solutions backend organisées. Je privilégie une architecture modulaire, une séparation claire des responsabilités et des règles métier explicites.
-
----
-
-## 🧱 Domaines d'expertise
-
-| 🏗️ Backend & Architecture | 🗄️ Bases de données | 🛡️ Sécurité & Qualité |
+| Backend & conception | Données & persistance | Sécurité & fiabilité |
 |:---|:---|:---|
-| Node.js & Express | PostgreSQL | Authentification |
-| Conception d'APIs REST | MongoDB | Autorisation |
-| Services modulaires | Prisma | Validation des données |
-| Logique métier | Mongoose | Gestion des erreurs |
+| API REST | PostgreSQL | Authentification |
+| Node.js & Express | MongoDB | Autorisation |
+| Architecture modulaire | Prisma | Validation des entrées |
+| Organisation de la logique métier | Mongoose | Gestion des erreurs |
 | Séparation des responsabilités | Modélisation des données | Transactions |
 
----
+## Stack technique
 
-## ⚙️ Stack technique
-
-**Backend**
+**Langages et environnement backend**
 
 <p>
   <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=222222" alt="JavaScript" />
@@ -60,7 +55,7 @@ Je transforme les besoins fonctionnels en solutions backend organisées. Je priv
   <img src="https://img.shields.io/badge/Express-333333?style=flat-square&logo=express&logoColor=white" alt="Express" />
 </p>
 
-**Bases de données & accès aux données**
+**Bases de données et ORM / ODM**
 
 <p>
   <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white" alt="PostgreSQL" />
@@ -69,7 +64,7 @@ Je transforme les besoins fonctionnels en solutions backend organisées. Je priv
   <img src="https://img.shields.io/badge/Mongoose-880000?style=flat-square&logo=mongoose&logoColor=white" alt="Mongoose" />
 </p>
 
-**Outils & environnement**
+**Outils et environnement de développement**
 
 <p>
   <img src="https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white" alt="Git" />
@@ -78,110 +73,159 @@ Je transforme les besoins fonctionnels en solutions backend organisées. Je priv
   <img src="https://img.shields.io/badge/Postman-FF6C37?style=flat-square&logo=postman&logoColor=white" alt="Postman" />
 </p>
 
-**Actuellement en apprentissage :** TypeScript
+**En cours d'apprentissage**
+
+<p>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
+</p>
 
 ---
 
-## 🏗️ Architecture backend
+## Mon approche du développement backend
 
-Je privilégie une architecture modulaire dans laquelle les services orchestrent les composants nécessaires à l'exécution de la logique métier.
+Je privilégie une architecture en couches associée à une organisation modulaire des responsabilités.
+
+L'objectif est de séparer le traitement des requêtes HTTP, l'orchestration des cas d'utilisation, les règles métier et l'accès aux données.
+
+Les controllers délèguent le traitement aux services. Les services orchestrent ensuite les opérations nécessaires en s'appuyant sur différents composants : repositories, rules, builders, helpers, utils et integrations.
+
+Chaque composant intervient selon les besoins du cas d'utilisation, sans imposer une complexité inutile.
 
 ```text
-Routes
-  └── Middlewares
-       └── Controllers
-            └── Services
-                 ├── Rules
-                 ├── Repositories
-                 ├── Builders
-                 ├── Helpers
-                 ├── Utils
-                 └── Integrations
-                      └── Persistance & services externes
+src/
+├── routes/
+├── controllers/
+├── services/
+├── repositories/
+├── rules/
+├── builders/
+├── helpers/
+├── utils/
+├── integrations/
+├── validators/
+├── middlewares/
+└── config/
 ```
 
-Les composants interviennent selon les besoins du cas d'utilisation. Les repositories encapsulent les accès aux données, les builders construisent les structures nécessaires, les rules portent les validations métier concernées et les intégrations communiquent avec les services externes.
+### Responsabilités
 
-### Principes d'ingénierie
+- **Routes** : définition des endpoints.
+- **Middlewares** : traitements transversaux et contrôles des requêtes.
+- **Controllers** : gestion des requêtes et réponses HTTP.
+- **Services** : orchestration des cas d'utilisation et coordination des composants.
+- **Repositories** : encapsulation des opérations d'accès aux données.
+- **Rules** : centralisation des règles métier.
+- **Builders** : construction des structures et objets nécessaires.
+- **Helpers & Utils** : fonctions de support et opérations réutilisables.
+- **Integrations** : communication avec les fournisseurs et services externes.
+- **Validators** : validation des données entrantes.
 
-- **Modularité** — composants organisés autour de responsabilités précises.
-- **Cohérence métier** — règles explicites et opérations contrôlées.
-- **Sécurité** — validation des entrées et contrôle des accès.
-- **Maintenabilité** — code lisible, réutilisable et évolutif.
+Cette organisation favorise la séparation des responsabilités, la réutilisabilité et la maintenabilité du code.
 
 ---
 
-## 💼 Expérience professionnelle
+## Expérience de développement
 
-### 🏢 Ebulletin — Plateforme de gestion RH
+### eBulletin — Plateforme de gestion des ressources humaines
 
-Contribution au développement backend d'une plateforme destinée aux applications web et mobile, couvrant la gestion des entreprises, des employés et des processus RH.
+Contribution au développement backend d'une plateforme RH destinée aux entreprises, avec des fonctionnalités accessibles depuis des applications web et mobile.
 
-**Domaines de contribution**
+**Domaines d'intervention :**
 
 - Authentification et gestion des droits d'accès.
-- Gestion des entreprises, dossiers et employés.
+- Gestion des entreprises et des employés.
 - Gestion des congés et des absences.
-- Validation des données et règles métier.
+- Mise en place des règles métier.
 - Organisation des services et repositories.
+- Validation des données et gestion des erreurs.
 - Gestion des documents et intégrations externes.
-- APIs destinées aux applications web et mobile.
+- Développement d'API pour les interfaces web et mobile.
 
-**Technologies :** `Node.js` · `Express` · `PostgreSQL` · `Prisma` · `JavaScript`
+**Environnement technique :**
 
-<sub>Projet professionnel hébergé dans l'organisation GitHub de l'entreprise.</sub>
+`JavaScript` · `Node.js` · `Express` · `PostgreSQL` · `Prisma`
+
+<sub>Projet développé dans un contexte professionnel et hébergé dans l'organisation GitHub de l'entreprise.</sub>
 
 ---
 
-## 🚀 Projets
+## Projets réalisés
 
-### 🔬 Plateforme de suivi médical
+### Plateforme de suivi médical
 
 Projet de soutenance de fin de formation réalisé en binôme, consacré au suivi de patients atteints d'insuffisance rénale.
 
-**Mon rôle : conception et développement du backend**
+**Ma contribution : Backend**
 
-- Conception et développement des APIs.
+- Conception et développement des API.
 - Implémentation de la logique métier.
 - Gestion et persistance des données.
-- Intégration avec la base de données.
+- Intégration du backend avec la base de données.
 
-**Technologies :** `Node.js` · `Express` · `MongoDB` · `Mongoose` · `JavaScript`
+**Technologies :**
 
-### 🛍️ Application de gestion financière e-commerce
+`JavaScript` · `Node.js` · `Express` · `MongoDB` · `Mongoose`
+
+### Application de gestion financière e-commerce
 
 Projet d'équipe réalisé pour une entreprise du secteur e-commerce.
 
-**Mon rôle : conception et développement du backend**
+**Ma contribution : Backend**
 
-- Développement des APIs et des fonctionnalités serveur.
-- Implémentation de la logique métier.
+- Développement des fonctionnalités serveur.
+- Conception et implémentation des API.
 - Gestion des données et des opérations de persistance.
+- Implémentation de la logique métier.
 - Intégration du backend avec les fonctionnalités de l'application.
 
-**Technologies :** `Node.js` · `Express` · `MongoDB` · `Mongoose` · `JavaScript`
+**Technologies :**
+
+`JavaScript` · `Node.js` · `Express` · `MongoDB` · `Mongoose`
 
 ---
 
-## 📚 En cours d'apprentissage
+## Dépôts publics
+
+Quelques dépôts disponibles sur mon profil GitHub :
+
+| Dépôt | Description |
+|:---|:---|
+| [Appli-client-backend](https://github.com/ebounoluwa/Appli-client-backend) | Backend de gestion des clients. |
+| [ecommerce_prisma](https://github.com/ebounoluwa/ecommerce_prisma) | Projet backend autour de Prisma et PostgreSQL. |
+| [test_typeScript](https://github.com/ebounoluwa/test_typeScript) | Travaux et expérimentations autour de TypeScript. |
+
+---
+
+## Apprentissage continu
 
 ### TypeScript
 
-J'approfondis TypeScript afin de renforcer le typage et la fiabilité de mes applications backend.
+J'approfondis actuellement TypeScript afin de renforcer la sécurité du typage et la fiabilité de mes applications backend.
 
-**Axes de travail :** types et interfaces, APIs Express typées et structuration de projets Node.js avec TypeScript.
+Mes axes de progression :
+
+- Types et interfaces.
+- Typage des requêtes et réponses Express.
+- Structuration d'applications Node.js avec TypeScript.
+- Utilisation de TypeScript avec les bases de données.
+
+Je continue également à approfondir les bonnes pratiques de conception, la sécurité des API et l'organisation des applications backend.
 
 ---
 
-## 🤝 Échangeons
+## Contact
 
 Je suis ouvert aux échanges autour de Node.js, du développement backend, de l'architecture logicielle et des bonnes pratiques d'ingénierie.
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/aristide-gbohaida"><img src="https://img.shields.io/badge/LinkedIn-Me_contacter-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
-  <a href="mailto:aristidegbohaida@gmail.com"><img src="https://img.shields.io/badge/Email-M'écrire-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+  <a href="https://www.linkedin.com/in/aristide-gbohaida">
+    <img src="https://img.shields.io/badge/LinkedIn-Me_contacter-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+  </a>
+  <a href="mailto:aristidegbohaida@gmail.com">
+    <img src="https://img.shields.io/badge/Email-M'écrire-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+  </a>
 </p>
 
 <p align="center">
-  <i>Des backends structurés. Des solutions conçues pour durer.</i>
+  <i>Concevoir avec méthode. Développer avec rigueur. Construire des solutions utiles.</i>
 </p>
