@@ -35,6 +35,14 @@ Au-delà de l'implémentation des fonctionnalités, je m'intéresse particulièr
 
 Mon objectif est de construire des applications **compréhensibles, maintenables et adaptées aux besoins auxquels elles répondent.**
 
+## Activité publique récente
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ebounoluwa/ebounoluwa/main/assets/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/ebounoluwa/ebounoluwa/main/assets/activity-light.svg">
+  <img src="https://raw.githubusercontent.com/ebounoluwa/ebounoluwa/main/assets/activity-light.svg" alt="Carte d'activité publique récente" width="880">
+</picture>
+
 ## Domaines de travail
 
 | Backend & conception | Données & persistance | Sécurité & fiabilité |
