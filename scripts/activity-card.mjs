@@ -323,7 +323,7 @@ function renderCard(stats, theme) {
   const contentWidth = width - padding * 2;
   const gap = 14;
   const cardWidth = Math.floor((contentWidth - gap * 2) / 3);
-  const cardTop = 58;
+  const cardTop = 46;
   const cardHeight = 86;
   const cardXs = [
     padding,
@@ -361,8 +361,8 @@ function renderCard(stats, theme) {
   }).join('\n');
 
   const maxCount = Math.max(1, ...stats.dailyCounts);
-  const barsTop = 238;
-  const barsBaseline = 278;
+  const barsTop = 226;
+  const barsBaseline = 266;
   const barsHeight = barsBaseline - barsTop;
   const slot = contentWidth / stats.dailyCounts.length;
   const barWidth = Math.max(3, Math.min(18, slot - 4));
@@ -383,16 +383,15 @@ function renderCard(stats, theme) {
     '<?xml version="1.0" encoding="UTF-8"?>',
     `<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${escapeXml(ariaLabel)}" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`,
     `  <rect x="1" y="1" width="${width - 2}" height="${height - 2}" rx="14" fill="${theme.background}" stroke="${theme.border}"/>`,
-    `  <text x="${padding}" y="40" font-family="${fontFamily}" font-size="19" font-weight="700" fill="${theme.title}">Activité publique récente</text>`,
-    `  <text x="${width - padding}" y="40" text-anchor="end" font-family="${fontFamily}" font-size="12" fill="${theme.muted}">@${escapeXml(USERNAME)} · ${stats.windowDays} derniers jours</text>`,
+    `  <text x="${padding}" y="30" font-family="${fontFamily}" font-size="12" fill="${theme.muted}">@${escapeXml(USERNAME)} · ${stats.windowDays} derniers jours</text>`,
     cards,
-    `  <text x="${padding}" y="168" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">LANGAGES PRINCIPAUX DES DÉPÔTS PUBLICS</text>`,
-    `  <text x="${padding}" y="190" font-family="${fontFamily}" font-size="14.5" font-weight="600" fill="${theme.title}">${escapeXml(languagesText)}</text>`,
-    `  <line x1="${padding}" y1="208" x2="${width - padding}" y2="208" stroke="${theme.border}"/>`,
-    `  <text x="${padding}" y="228" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">ACTIVITÉ PAR JOUR</text>`,
+    `  <text x="${padding}" y="156" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">LANGAGES PRINCIPAUX DES DÉPÔTS PUBLICS</text>`,
+    `  <text x="${padding}" y="180" font-family="${fontFamily}" font-size="14.5" font-weight="600" fill="${theme.title}">${escapeXml(languagesText)}</text>`,
+    `  <line x1="${padding}" y1="196" x2="${width - padding}" y2="196" stroke="${theme.border}"/>`,
+    `  <text x="${padding}" y="216" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">ACTIVITÉ PAR JOUR</text>`,
     bars,
-    `  <text x="${padding}" y="292" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">il y a ${stats.windowDays} jours</text>`,
-    `  <text x="${width - padding}" y="292" text-anchor="end" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">aujourd'hui</text>`,
+    `  <text x="${padding}" y="284" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">il y a ${stats.windowDays} jours</text>`,
+    `  <text x="${width - padding}" y="284" text-anchor="end" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">aujourd'hui</text>`,
     '</svg>',
     '',
   ].join('\n');

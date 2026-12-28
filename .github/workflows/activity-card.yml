@@ -2,7 +2,7 @@ name: Refresh profile activity card
 
 on:
   schedule:
-    - cron: "17 5 * * *"
+    - cron: "17 */6 * * *"
   workflow_dispatch:
 
 permissions:
