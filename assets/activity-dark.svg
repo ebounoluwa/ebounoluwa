@@ -23,28 +23,28 @@
   <text x="24" y="216" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">ACTIVITÉ PAR JOUR</text>
     <rect x="28.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="56.6" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="84.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="112.1" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
-    <rect x="139.8" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="167.5" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="84.3" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="112.1" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
+    <rect x="139.8" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="167.5" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="195.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="223.0" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="250.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="278.5" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="250.7" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="278.5" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="306.2" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="333.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="361.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="389.4" y="260" width="18.0" height="6" rx="2" fill="#4493f8"/>
+    <rect x="361.7" y="260" width="18.0" height="6" rx="2" fill="#4493f8"/>
+    <rect x="389.4" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="417.1" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="444.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="472.6" y="261" width="18.0" height="5" rx="2" fill="#4493f8"/>
+    <rect x="444.9" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="472.6" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="500.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="528.1" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="555.8" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="583.5" y="234" width="18.0" height="32" rx="2" fill="#4493f8"/>
-    <rect x="611.3" y="226" width="18.0" height="40" rx="2" fill="#4493f8"/>
-    <rect x="639.0" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="666.7" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="555.8" y="234" width="18.0" height="32" rx="2" fill="#4493f8"/>
+    <rect x="583.5" y="226" width="18.0" height="40" rx="2" fill="#4493f8"/>
+    <rect x="611.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
+    <rect x="639.0" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
+    <rect x="666.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="694.5" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="722.2" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="749.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
