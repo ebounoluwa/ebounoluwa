@@ -1,26 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activité publique des 30 derniers jours : 2 dépôt(s) actif(s) sur 5, 8 jour(s) actif(s)." width="880" height="300" viewBox="0 0 880 300">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Activité publique des 30 derniers jours : 2 dépôt(s) actif(s) sur 6, 8 jour(s) actif(s), 258 événement(s) public(s)." width="880" height="300" viewBox="0 0 880 300">
   <rect x="1" y="1" width="878" height="298" rx="14" fill="#0d1117" stroke="#30363d"/>
   <text x="24" y="30" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="12" fill="#9198a1">@ebounoluwa · 30 derniers jours</text>
   <g>
-    <rect x="24" y="46" width="268" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">DERNIÈRE ACTIVITÉ PUBLIQUE</text>
-    <text x="40" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="21" font-weight="700" fill="#f0f6fc">1 janvier 2027</text>
+    <rect x="24" y="46" width="197" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="40" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">DERNIÈRE ACTIVITÉ</text>
+    <text x="40" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="18" font-weight="700" fill="#f0f6fc">1 janvier 2027</text>
   </g>
   <g>
-    <rect x="306" y="46" width="268" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="322" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">DÉPÔTS PUBLICS ACTIFS</text>
-    <text x="322" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0f6fc">2 / 5</text>
+    <rect x="235" y="46" width="197" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="251" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">DÉPÔTS PUBLICS ACTIFS</text>
+    <text x="251" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0f6fc">2 / 6</text>
   </g>
   <g>
-    <rect x="588" y="46" width="268" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
-    <text x="604" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">JOURS AVEC ACTIVITÉ PUBLIQUE</text>
-    <text x="604" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0f6fc">8 / 30</text>
+    <rect x="446" y="46" width="197" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="462" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">JOURS AVEC ACTIVITÉ</text>
+    <text x="462" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0f6fc">8 / 30</text>
+  </g>
+  <g>
+    <rect x="657" y="46" width="197" height="86" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text x="673" y="74" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">ÉVÉNEMENTS PUBLICS</text>
+    <text x="673" y="108" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="22" font-weight="700" fill="#f0f6fc">258</text>
   </g>
   <text x="24" y="156" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">LANGAGES PRINCIPAUX DES DÉPÔTS PUBLICS</text>
   <text x="24" y="180" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="14.5" font-weight="600" fill="#f0f6fc">JavaScript, TypeScript</text>
   <line x1="24" y1="196" x2="856" y2="196" stroke="#30363d"/>
-  <text x="24" y="216" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">ACTIVITÉ PAR JOUR</text>
+  <text x="24" y="216" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="#9198a1">ÉVÉNEMENTS PUBLICS PAR JOUR</text>
     <rect x="28.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="56.6" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
     <rect x="84.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
@@ -32,14 +37,14 @@
     <rect x="250.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="278.5" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="306.2" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="333.9" y="260" width="18.0" height="6" rx="2" fill="#4493f8"/>
+    <rect x="333.9" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
     <rect x="361.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="389.4" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="417.1" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="444.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="472.6" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="500.3" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="528.1" y="234" width="18.0" height="32" rx="2" fill="#4493f8"/>
+    <rect x="528.1" y="236" width="18.0" height="30" rx="2" fill="#4493f8"/>
     <rect x="555.8" y="226" width="18.0" height="40" rx="2" fill="#4493f8"/>
     <rect x="583.5" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="611.3" y="262" width="18.0" height="4" rx="2" fill="#4493f8"/>
@@ -50,7 +55,7 @@
     <rect x="749.9" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="777.7" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
     <rect x="805.4" y="263" width="18.0" height="3" rx="2" fill="#21262d"/>
-    <rect x="833.1" y="258" width="18.0" height="8" rx="2" fill="#4493f8"/>
-  <text x="24" y="284" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10" fill="#9198a1">il y a 30 jours</text>
+    <rect x="833.1" y="259" width="18.0" height="7" rx="2" fill="#4493f8"/>
+  <text x="24" y="284" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10" fill="#9198a1">il y a 29 jours</text>
   <text x="856" y="284" text-anchor="end" font-family="'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif" font-size="10" fill="#9198a1">aujourd'hui</text>
 </svg>

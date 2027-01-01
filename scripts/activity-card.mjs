@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ASSETS_DIR = path.join(ROOT, 'assets');
+const README_PATH = path.join(ROOT, 'README.md');
+const ACTIVITY_BLOCK_START = '<!-- ACTIVITY:START -->';
+const ACTIVITY_BLOCK_END = '<!-- ACTIVITY:END -->';
 
 const USERNAME = (process.env.GITHUB_USERNAME || 'ebounoluwa').trim();
 const WINDOW_DAYS = Number.parseInt(process.env.WINDOW_DAYS || '30', 10) > 0
@@ -24,14 +27,24 @@ const GITHUB_TOKEN = (process.env.GITHUB_TOKEN || '').trim();
 
 const API_BASE = 'https://api.github.com';
 const TIME_ZONE = 'Africa/Porto-Novo';
+const EVENTS_MAX_PAGES = 3;
+const EVENTS_PAGE_SIZE = 100;
+const EVENTS_API_LIMIT = EVENTS_MAX_PAGES * EVENTS_PAGE_SIZE;
 const ACTIVITY_TYPES = new Set([
   'PushEvent',
   'PullRequestEvent',
+  'PullRequestReviewEvent',
+  'PullRequestReviewCommentEvent',
   'IssuesEvent',
+  'IssueCommentEvent',
+  'CommitCommentEvent',
   'ReleaseEvent',
   'CreateEvent',
+  'DeleteEvent',
+  'GollumEvent',
 ]);
-const ACTIVITY_CREATE_REF_TYPES = new Set(['repository', 'tag']);
+const ACTIVITY_CREATE_REF_TYPES = new Set(['repository', 'branch', 'tag']);
+const ACTIVITY_DELETE_REF_TYPES = new Set(['branch', 'tag']);
 
 const THEMES = {
   light: {
@@ -109,7 +122,7 @@ async function fetchPublicPages(pathname, { maxPages = 5, stopOn422 = false } = 
 
   for (let page = 1; page <= maxPages; page += 1) {
     const separator = pathname.includes('?') ? '&' : '?';
-    const url = `${API_BASE}${pathname}${separator}per_page=100&page=${page}`;
+    const url = `${API_BASE}${pathname}${separator}per_page=${EVENTS_PAGE_SIZE}&page=${page}`;
     const data = await githubGetJson(url, { stopOn422: stopOn422 && page > 1 });
 
     if (data === null) break;
@@ -155,6 +168,35 @@ function shiftDateKey(key, offsetDays) {
   ].join('-');
 }
 
+function timeZoneOffsetMs(date) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: TIME_ZONE,
+    hourCycle: 'h23',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+  }).formatToParts(date);
+  const get = (type) => Number(parts.find((part) => part.type === type)?.value);
+  const asUtc = Date.UTC(
+    get('year'),
+    get('month') - 1,
+    get('day'),
+    get('hour'),
+    get('minute'),
+    get('second'),
+  );
+  return asUtc - date.getTime();
+}
+
+function startOfDayTimestamp(key) {
+  const [year, month, day] = key.split('-').map(Number);
+  const utcMidnight = Date.UTC(year, month - 1, day);
+  return utcMidnight - timeZoneOffsetMs(new Date(utcMidnight));
+}
+
 function formatFrenchDate(input) {
   const date = new Date(input);
   if (Number.isNaN(date.getTime())) return null;
@@ -174,6 +216,9 @@ function isActivityEvent(event) {
   if (event.type === 'CreateEvent') {
     return ACTIVITY_CREATE_REF_TYPES.has(event.payload?.ref_type);
   }
+  if (event.type === 'DeleteEvent') {
+    return ACTIVITY_DELETE_REF_TYPES.has(event.payload?.ref_type);
+  }
   return true;
 }
 
@@ -189,10 +234,17 @@ async function collectActivity() {
   const [ownedRepos, events] = await Promise.all([
     fetchPublicPages(`/users/${encodeURIComponent(USERNAME)}/repos?type=owner&sort=pushed`),
     fetchPublicPages(`/users/${encodeURIComponent(USERNAME)}/events/public`, {
-      maxPages: 3,
+      maxPages: EVENTS_MAX_PAGES,
       stopOn422: true,
     }),
   ]);
+
+  if (events.length >= EVENTS_API_LIMIT) {
+    console.warn(
+      `Attention : la limite de ${EVENTS_API_LIMIT} événements publics est atteinte ; `
+        + 'des événements plus anciens peuvent manquer dans la fenêtre.',
+    );
+  }
 
   const usernameKey = USERNAME.toLowerCase();
   const publicReposByKey = new Map();
@@ -242,19 +294,20 @@ async function collectActivity() {
   }
 
   const now = Date.now();
-  const cutoff = now - WINDOW_DAYS * 24 * 60 * 60 * 1_000;
-  const relevantEvents = publicActivityEvents.filter(
-    (event) => Date.parse(event.created_at) >= cutoff,
-  );
-
-  const activeRepoKeys = new Set(
-    relevantEvents.map((event) => String(event.repo.name).toLowerCase()),
-  );
-
   const todayKey = dateKey(now);
   const dayKeys = Array.from(
     { length: WINDOW_DAYS },
     (_, index) => shiftDateKey(todayKey, index - (WINDOW_DAYS - 1)),
+  );
+  const dayKeySet = new Set(dayKeys);
+  const windowStartTimestamp = startOfDayTimestamp(dayKeys[0]);
+  const relevantEvents = publicActivityEvents.filter((event) => {
+    const timestamp = Date.parse(event.created_at);
+    return timestamp >= windowStartTimestamp && dayKeySet.has(dateKey(event.created_at));
+  });
+
+  const activeRepoKeys = new Set(
+    relevantEvents.map((event) => String(event.repo.name).toLowerCase()),
   );
 
   const eventCountByDay = new Map();
@@ -296,6 +349,7 @@ async function collectActivity() {
     activeRepoCount: activeRepoKeys.size,
     totalPublicRepoCount: publicReposByKey.size,
     activeDayCount,
+    totalEventCount: dailyCounts.reduce((sum, count) => sum + count, 0),
     languages,
     dailyCounts,
   };
@@ -322,26 +376,32 @@ function renderCard(stats, theme) {
   const padding = 24;
   const contentWidth = width - padding * 2;
   const gap = 14;
-  const cardWidth = Math.floor((contentWidth - gap * 2) / 3);
+  const cardCount = 4;
+  const cardWidth = Math.floor((contentWidth - gap * (cardCount - 1)) / cardCount);
   const cardTop = 46;
   const cardHeight = 86;
-  const cardXs = [
-    padding,
-    padding + cardWidth + gap,
-    padding + (cardWidth + gap) * 2,
-  ];
+  const cardXs = Array.from(
+    { length: cardCount },
+    (_, index) => padding + (cardWidth + gap) * index,
+  );
 
   const lastActivity = stats.lastActivityLabel || 'Aucune activité';
-  const lastActivityFontSize = lastActivity.length > 16 ? 17 : 21;
+  const lastActivityFontSize = lastActivity.length > 16
+    ? 16
+    : lastActivity.length > 12
+      ? 18
+      : 20;
   const statsValues = [
     lastActivity,
     `${stats.activeRepoCount} / ${stats.totalPublicRepoCount}`,
     `${stats.activeDayCount} / ${stats.windowDays}`,
+    String(stats.totalEventCount),
   ];
   const statsLabels = [
-    'DERNIÈRE ACTIVITÉ PUBLIQUE',
+    'DERNIÈRE ACTIVITÉ',
     'DÉPÔTS PUBLICS ACTIFS',
-    'JOURS AVEC ACTIVITÉ PUBLIQUE',
+    'JOURS AVEC ACTIVITÉ',
+    'ÉVÉNEMENTS PUBLICS',
   ];
   const languagesText = stats.languages.length > 0
     ? truncateText(stats.languages.join(', '), 88)
@@ -377,7 +437,7 @@ function renderCard(stats, theme) {
     return `    <rect x="${x.toFixed(1)}" y="${y}" width="${barWidth.toFixed(1)}" height="${barHeight}" rx="2" fill="${fill}"/>`;
   }).join('\n');
 
-  const ariaLabel = `Activité publique des ${stats.windowDays} derniers jours : ${stats.activeRepoCount} dépôt(s) actif(s) sur ${stats.totalPublicRepoCount}, ${stats.activeDayCount} jour(s) actif(s).`;
+  const ariaLabel = `Activité publique des ${stats.windowDays} derniers jours : ${stats.activeRepoCount} dépôt(s) actif(s) sur ${stats.totalPublicRepoCount}, ${stats.activeDayCount} jour(s) actif(s), ${stats.totalEventCount} événement(s) public(s).`;
 
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -388,9 +448,9 @@ function renderCard(stats, theme) {
     `  <text x="${padding}" y="156" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">LANGAGES PRINCIPAUX DES DÉPÔTS PUBLICS</text>`,
     `  <text x="${padding}" y="180" font-family="${fontFamily}" font-size="14.5" font-weight="600" fill="${theme.title}">${escapeXml(languagesText)}</text>`,
     `  <line x1="${padding}" y1="196" x2="${width - padding}" y2="196" stroke="${theme.border}"/>`,
-    `  <text x="${padding}" y="216" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">ACTIVITÉ PAR JOUR</text>`,
+    `  <text x="${padding}" y="216" font-family="${fontFamily}" font-size="10.5" font-weight="600" letter-spacing="0.6" fill="${theme.muted}">ÉVÉNEMENTS PUBLICS PAR JOUR</text>`,
     bars,
-    `  <text x="${padding}" y="284" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">il y a ${stats.windowDays} jours</text>`,
+    `  <text x="${padding}" y="284" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">il y a ${Math.max(0, stats.windowDays - 1)} jours</text>`,
     `  <text x="${width - padding}" y="284" text-anchor="end" font-family="${fontFamily}" font-size="10" fill="${theme.muted}">aujourd'hui</text>`,
     '</svg>',
     '',
@@ -408,6 +468,37 @@ async function writeIfChanged(filePath, content) {
   if (previous === content) return false;
   await writeFile(filePath, content, 'utf8');
   return true;
+}
+
+function buildSummary(stats) {
+  const updatedLabel = formatFrenchDate(Date.now());
+  const activeReposLabel = stats.activeRepoCount > 1
+    ? 'dépôts actifs'
+    : 'dépôt actif';
+  return [
+    `**Activité publique · ${stats.windowDays} derniers jours :**`,
+    `${stats.activeDayCount} ${stats.activeDayCount > 1 ? 'jours actifs' : 'jour actif'}`,
+    `· ${stats.activeRepoCount} ${activeReposLabel} sur ${stats.totalPublicRepoCount}`,
+    `· ${stats.totalEventCount} ${stats.totalEventCount > 1 ? 'événements publics' : 'événement public'}`,
+    `· Dernière activité : ${stats.lastActivityLabel || 'aucune'}`,
+    `· Mis à jour le ${updatedLabel}`,
+  ].join(' ');
+}
+
+async function updateReadmeSummary(stats) {
+  const readme = await readFile(README_PATH, 'utf8');
+  const blockPattern = /<!-- ACTIVITY:START -->[\s\S]*?<!-- ACTIVITY:END -->/g;
+  const blocks = readme.match(blockPattern) || [];
+  if (blocks.length !== 1) {
+    throw new Error('README activity markers must appear exactly once');
+  }
+
+  const summary = buildSummary(stats);
+  const updated = readme.replace(
+    blockPattern,
+    `${ACTIVITY_BLOCK_START}\n${summary}\n${ACTIVITY_BLOCK_END}`,
+  );
+  return writeIfChanged(README_PATH, updated);
 }
 
 async function main() {
@@ -431,6 +522,10 @@ async function main() {
     }
   }
 
+  if (stats.totalEventCount !== stats.dailyCounts.reduce((sum, count) => sum + count, 0)) {
+    throw new Error('Inconsistent total event count');
+  }
+
   const lightSvg = renderCard(stats, THEMES.light);
   const darkSvg = renderCard(stats, THEMES.dark);
 
@@ -442,7 +537,8 @@ async function main() {
   await mkdir(ASSETS_DIR, { recursive: true });
   const lightChanged = await writeIfChanged(path.join(ASSETS_DIR, 'activity-light.svg'), lightSvg);
   const darkChanged = await writeIfChanged(path.join(ASSETS_DIR, 'activity-dark.svg'), darkSvg);
-  const changed = lightChanged || darkChanged;
+  const readmeChanged = await updateReadmeSummary(stats);
+  const changed = lightChanged || darkChanged || readmeChanged;
 
   console.log(
     [

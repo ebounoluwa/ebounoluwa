@@ -36,6 +36,10 @@ Je suis développeur backend orienté JavaScript, spécialisé dans l'écosystè
   <img src="https://raw.githubusercontent.com/ebounoluwa/ebounoluwa/main/assets/activity-light.svg" alt="Carte d'activité publique récente" width="880">
 </picture>
 
+<!-- ACTIVITY:START -->
+**Activité publique · 30 derniers jours :** 8 jours actifs · 2 dépôts actifs sur 6 · 258 événements publics · Dernière activité : 1 janvier 2027 · Mis à jour le 1 janvier 2027
+<!-- ACTIVITY:END -->
+
 ## 🛠️ Compétences
 
 | Backend & conception | Données & persistance | Sécurité & fiabilité |
